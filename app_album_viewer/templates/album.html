@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/album.css' %}">
+
+{% for message in messages %}
+  <p class="{{ message.tags }}">{{ message }}</p>
+{% endfor %}
+
+<div class="all-albums-container">
+  <h1>List of all albums</h1>
+  <ul class="album-list">
+    {% for album in albumList %}
+      <li class="album-item"> 
+        <a href="{% url 'details' pk=album.pk slug=album.slug %}">
+          <img src="{{ album.cover.url }}" alt="Cover art">
+          <div class="album-details">
+            <h2>{{ album.title }}</h2>
+            <p>{{ album.Artist }}</p>
+            <p>${{ album.price }} - {{ album.format }}</p>
+          </div>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+  {% if user.is_superuser %}
+    <button class="edit-button"><a href="{% url 'editView' %}">Edit View</a></button>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %} {{ album.title }} {% endblock %}
+
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/albumDetails.css' %}">
+<script src="{% static 'js/albumDetails.js' %}"></script>
+
+<a href="{% url 'viewAll' %}" class="back-button">Go Back!</a>
+
+<div class="album-container">
+    <div class="album-info">
+        <img src="{{ album.cover.url }}" alt="Cover art">
+        <div class="album-details">
+            <h2>{{ album.title }}</h2>
+            <h3>{{ album.Artist }}</h3>
+            <p>{{ album.description }}</p>
+            <p>Format: {{ album.format }} | Price: {{ album.price }} pounds</p>
+        </div>
+    </div>
+    {% if not user.is_superuser %}
+        <a href="{% url 'reccomend' pk=album.pk slug=album.slug %}" class="back-button">Recommend the album</a>
+    {% endif %}
+    <div class="track-list">
+        The album has a total of {{ songs_count }} songs
+        <br><br>
+        <a href="{% url 'songsList' pk=album.pk %}" class="back-button">Go to the songs list</a>
+        </ul>
+    {% if user.is_authenticated and not user.is_superuser %}
+        <div class="comment-section">
+            <h2>Post Comment</h2>
+            <form method="post" action="">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Post Comment</button>
+            </form>
+            <ul class="messages">
+                {% for message in messages %}
+                    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% else %}
+        <p>Log in to post comments</p>
+        <a href="{% url 'login' %}">Log In</a>
+        <a href="{% url 'signup' %}">Don't have an account? Sign Up Here</a>
+    {% endif %}
+
+    <div class="comments">
+        <h2>Comments</h2>
+        <ul>
+            {% for comment in comments %}
+                <li class="comment">
+                    <h3 class="comment-user">User {{ comment.Commenter }}</h3>
+                    <p class="comment-text">{{ comment.message }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,11 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/footer.css' %}">
+<footer>
+  <nav>
+    <ul>
+      <li><a href="{% url 'show_help'%}">Help</a></li>
+      <li><a href="{% url 'show_about'%}">Contact</a></li>
+      <li><a href="{% url 'show_contact'%}">About</a></li>
+    </ul>
+  </nav>
+</footer>

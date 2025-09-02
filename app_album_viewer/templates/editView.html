@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Albums{% endblock %}
+
+{% block content %}
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/editView.css' %}">
+
+  <h1>List of all albums</h1>
+
+  {% for message in messages %}
+    <p class="{{ message.tags }}">{{ message }}</p>
+  {% endfor %}
+
+  <ul class="album-list">
+    {% for album in albumList %}
+      <li class="album-item">
+        <img src="{{ album.cover.url }}" alt="Cover art">
+        <div class="album-details">
+          <h2>{{ album.title }}</h2>
+          <p>{{ album.Artist }}</p>
+          <p>{{ album.price }} - {{ album.format }}</p>
+        </div>
+        <div class="album-actions">
+          <a href="{% url 'deleteAlbum' pk=album.pk slug=album.slug %}">
+            <button>Delete Album</button>
+          </a>
+          <a href="{% url 'editAlbum' pk=album.pk slug=album.slug %}">
+            <button>Edit Album</button>
+          </a>
+          <a href="{% url 'editTrack' pk=album.pk slug=album.slug %}">
+            <button>Edit Songs</button>
+          </a>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <div class="add-edit-buttons">
+    <a href="{% url 'addAlbum' %}">
+      <button>Add Album</button>
+    </a>
+    <a href="{% url 'viewAll' %}">
+      <button>Back to All Albums</button>
+    </a>
+  </div>
+
+{% endblock %}

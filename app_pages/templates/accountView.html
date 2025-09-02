@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/accountView.css' %}">
+
+{% if user.is_authenticated %}
+  <h2>Welcome, {{ profile.display_name }}!</h2>
+  <p><a href="{% url 'logout' %}">Log Out</a></p>
+  <section class="account-details">
+    <h2>Account Details</h2>
+    <ul>
+      <li>Email: {{ user.email }}</li>
+      <li>Name: {{ user.first_name }} {{ user.last_name }}</li>
+      <li>Username: {{ user.username }}</li>
+      <li>Date Joined: {{ user.date_joined }}</li>
+    </ul>
+  </section>
+  {% if comments %}
+    <h2>Your Recent Comments</h2>
+    <ul class="comments">
+      {% for comment in comments %}
+        <li>
+          <h3>You commented on: {{ comment.albums.title }}</h3>
+          <p>{{ comment.message }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>You haven't commented on any albums yet.</p>
+  {% endif %}
+{% else %}
+  <p>You are not logged in.</p>
+  <a href="{% url 'login' %}">Log In</a><br>
+  <a href="{% url 'signup' %}">Don't have an account? Sign Up here</a>
+{% endif %}
+<button onclick="history.back()">Go Back</button>
+
+{% endblock %}

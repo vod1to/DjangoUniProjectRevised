@@ -1,0 +1,51 @@
+.all-albums-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.album-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.album-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd; /* Add a separator line */
+}
+
+.album-item img {
+  width: 150px;
+  height: 150px;
+  border-radius: 5px;
+  object-fit: cover; /* Ensure images fill the space */
+}
+
+.album-details {
+  margin-left: 20px;
+}
+
+.album-details h2 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.album-details p {
+  margin: 0;
+  font-size: 14px;
+  color: #666; /* Lighter text for details */
+}
+
+.edit-button {
+  background-color: #4CAF50; /* Green */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+

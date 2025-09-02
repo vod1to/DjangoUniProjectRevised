@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Edit Albums{% endblock %}
+
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/editAlbum.css' %}">
+{% if messages %}
+<ul class="messages">
+  {% for message in messages %}
+    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+<form action="" method="POST" enctype="multipart/form-data">
+  {% csrf_token %} {% for field in form %}
+  <p>
+    {{ field.label }}: <br />
+    {{ field }}
+  </p>
+  {% endfor %}
+  <button type="submit">Confirm</button>
+</form>
+  <button class="edit-button"><a href="{% url 'editView' %}">Edit View</a></button>
+{% endblock %}

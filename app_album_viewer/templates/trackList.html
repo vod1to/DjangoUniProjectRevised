@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Tracklist{% endblock %}
+
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/trackList.css' %}">
+  <h1>{{ album.title }} - {{ album.Artist }}</h1>
+  <ul class="tracklist">
+    {% for song in songs %}
+      <li>
+        {{ song.Title }} - {{ song.Runtime }} seconds
+      </li>
+    {% endfor %}
+  </ul>
+<a href="{% url 'details' pk=album.pk slug=album.slug %}" class="back-button">Go Back To Album Details</a>
+{% endblock %}

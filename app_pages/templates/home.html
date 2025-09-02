@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+
+
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% for message in messages %}
+<p class="{{ message.tags }}">{{ message }}</p>
+{% endfor %}
+<div class="home-container">
+  <h1>Welcome to Our Music Platform</h1>
+  <p>Discover your favorite music and artists.</p>
+  <img src="{% static 'images/image.jpg' %}" alt="Music Image" class="home-image">
+  <div class="home-buttons">
+    <a href="/album" class="home-button">Explore Albums</a>
+    <a href="/accounts" class="home-button">Your Account</a>
+  </div>
+</div>
+{% endblock %}

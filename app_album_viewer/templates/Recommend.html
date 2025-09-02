@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %} Recommend {{ album.title }} {% endblock %}
+
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/recommend.css' %}">
+
+<head>
+    <title>Recommend Album</title>
+    <link rel="stylesheet" href="{% static 'css/recommend_album.css' %}">
+</head>
+<body>
+    {% for message in messages %}
+        <p class="{{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+    <h1>Recommend Album</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Send Recommendation</button>
+    </form>
+</body>
+</html>
+
+{% endblock %}

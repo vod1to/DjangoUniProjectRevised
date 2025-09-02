@@ -1,0 +1,79 @@
+body {
+  font-family: Arial, sans-serif; /* Set a default font */
+}
+
+h1 {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.album-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px auto;
+  max-width: 800px;
+}
+
+.album-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.album-item img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover; /* Resize image to fit container */
+  margin-right: 20px;
+}
+
+.album-details {
+  flex: 1;
+}
+
+.album-details h2 {
+  margin: 0 0 5px 0;
+}
+
+.album-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.album-actions button {
+  background-color: #4CAF50; /* Green color */
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin-right: 10px;
+  cursor: pointer;
+  border-radius: 5px; /* Add rounded corners */
+}
+
+.album-actions button:hover {
+  background-color: #45A049; /* Darker green on hover */
+}
+
+.add-edit-buttons {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.add-edit-buttons button {
+  margin: 0 10px;
+}
+
+.message.success, .message.info {
+  color: green;
+}
+
+.message.error {
+  color: red;
+}

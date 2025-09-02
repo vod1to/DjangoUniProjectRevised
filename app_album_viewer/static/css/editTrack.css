@@ -1,0 +1,26 @@
+.song-list {
+  list-style: none;
+  padding: 0;
+}
+
+.song-list li {
+  margin-bottom: 10px;
+}
+
+.song-id, .song-title, .song-runtime {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.song-id {
+  font-weight: bold;
+}
+.edit-button {
+  background-color: #4CAF50; /* Green */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 20px;
+}

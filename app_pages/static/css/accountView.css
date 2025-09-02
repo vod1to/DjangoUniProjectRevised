@@ -1,0 +1,33 @@
+/* accountView.css */
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+.account-details {
+  background-color: #f0f0f0;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.account-details ul {
+  list-style: none;
+  padding: 0;
+}
+
+.account-details li {
+  margin-bottom: 10px;
+}
+
+.comments {
+  padding: 0;
+}
+
+.comments li {
+  margin-bottom: 15px;
+}
+
+.comments h3 {
+  margin-bottom: 5px;
+}

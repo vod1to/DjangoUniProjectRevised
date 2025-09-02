@@ -1,0 +1,16 @@
+
+.contact-container {
+  text-align: center;
+  padding: 50px;
+}
+.contact-container p {
+  margin-top: 20px;
+}
+.contact-container a {
+  color: #4CAF50;
+  text-decoration: none;
+}
+
+.contact-container a:hover {
+  text-decoration: underline;
+}

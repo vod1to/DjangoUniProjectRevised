@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Add Album{% endblock %}
+
+{% block content %}
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/addAlbum.css' %}">
+  <div class="add-album-form">
+    <h2>Add New Album</h2>
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <form action="" method="POST" enctype="multipart/form-data">   
+
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Add Album</button>
+    </form>
+  </div>
+    <button class="edit-button"><a href="{% url 'editView' %}">Edit View</a></button>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+.tracklist {
+  list-style-type: none;
+  padding: 0;
+}
+
+.tracklist li {
+  margin-bottom: 10px;
+}
+
+.back-button {
+  display: inline-block; /* Allow setting width and height */
+  padding: 10px 20px; /* Add padding for content spacing */
+  border: 1px solid #ddd; /* Add a border */
+  border-radius: 5px; /* Add rounded corners */
+  text-decoration: none; /* Remove underline from anchor tag */
+  background-color: #eee; /* Set a background color */
+  color: #333; /* Set text color */
+  font-weight: bold; /* Make the text bolder */
+  cursor: pointer; /* Indicate clickable behavior */
+}
+
+.back-button:hover {
+  background-color: #ccc; /* Change background color on hover */
+}
